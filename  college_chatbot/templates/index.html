@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>College Information Chatbot</title>
+
+<style>
+
+body{
+font-family: Arial;
+background-color:#f4f6f8;
+text-align:center;
+padding:40px;
+}
+
+.container{
+background:white;
+width:500px;
+margin:auto;
+padding:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px rgba(0,0,0,0.1);
+}
+
+input{
+width:80%;
+padding:10px;
+margin:10px;
+border-radius:5px;
+border:1px solid #ccc;
+}
+
+button{
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#result{
+margin-top:20px;
+text-align:left;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>College Information Finder</h2>
+
+<input type="text" id="college" placeholder="Enter College Name">
+
+<br>
+
+<button onclick="searchCollege()">Search</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+function searchCollege(){
+
+let college = document.getElementById("college").value;
+
+fetch("http://127.0.0.1:5000/chatbot?college=" + college)
+
+.then(response => response.json())
+
+.then(data => {
+
+let output = "";
+
+if(data.message){
+
+output = "<p>College not found</p>";
+
+}else{
+
+output += "<h3>"+data.College+"</h3>";
+output += "<p><b>Location:</b> "+data.Location+"</p>";
+output += "<p><b>Courses:</b> "+data.Courses+"</p>";
+output += "<p><b>Placement:</b> "+data.Placement+"</p>";
+output += "<p><b>Website:</b> <a href='"+data.Website+"' target='_blank'>Visit Website</a></p>";
+
+}
+
+document.getElementById("result").innerHTML = output;
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>

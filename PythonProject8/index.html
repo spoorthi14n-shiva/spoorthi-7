@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Control Panel</title>
+    <style>
+        body { text-align: center; padding-top: 50px; font-family: sans-serif; }
+        button { padding: 20px 40px; font-size: 20px; cursor: pointer; background: #28a745; color: white; border: none; border-radius: 5px; }
+        button:active { background: #218838; }
+    </style>
+</head>
+<body>
+    <h1>Object Detection System</h1>
+    <button onclick="runPython()">START DETECTION</button>
+    <p id="status">Status: Waiting...</p>
+
+    <script>
+        function runPython() {
+            document.getElementById('status').innerText = "Status: Code is running...";
+            
+            // This tells the Python Bridge to run the script
+            fetch('/run-script')
+                .then(response => console.log("Success"))
+                .catch(error => console.log("Error:", error));
+        }
+    </script>
+</body>
+</html>
